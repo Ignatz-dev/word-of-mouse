@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://u148ny0v7ito"]
+
+[ext_resource type="Texture2D" uid="uid://wgm0jm2yx83l" path="res://assets/mouse.png" id="1_7u86s"]
+[ext_resource type="Script" uid="uid://mj7v5ye3u574" path="res://scenes/mouse.gd" id="1_ouscy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yuyyw"]
+size = Vector2(9, 24)
+
+[node name="Mouse" type="RigidBody2D" unique_id=359959234]
+input_pickable = true
+script = ExtResource("1_ouscy")
+
+[node name="EnvHitbox" type="CollisionShape2D" parent="." unique_id=894283532]
+position = Vector2(0, -0.5)
+rotation = -1.5707964
+shape = SubResource("RectangleShape2D_yuyyw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1160654426]
+texture = ExtResource("1_7u86s")
+
+[node name="PivotPoint" type="Node2D" parent="Sprite2D" unique_id=1375275105]
+position = Vector2(10, 3.5)

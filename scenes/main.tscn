@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bvaedqhs7b20m"]
+
+[ext_resource type="PackedScene" uid="uid://u148ny0v7ito" path="res://scenes/mouse.tscn" id="1_o5qli"]
+
+[node name="Node2D" type="Node2D" unique_id=676554429]
+
+[node name="Mouse" parent="." unique_id=518568340 instance=ExtResource("1_o5qli")]
+position = Vector2(140, 112)
