@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://bvaedqhs7b20m"]
 
+[ext_resource type="Script" uid="uid://dwj3113pwfhv1" path="res://scenes/main.gd" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://u148ny0v7ito" path="res://scenes/mouse.tscn" id="1_o5qli"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(421, 168)
 
 [node name="Node2D" type="Node2D" unique_id=676554429]
+script = ExtResource("1_0wfyh")
 
 [node name="Mouse" parent="." unique_id=518568340 instance=ExtResource("1_o5qli")]
 position = Vector2(140, 112)
