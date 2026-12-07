@@ -2,7 +2,17 @@
 
 [ext_resource type="PackedScene" uid="uid://u148ny0v7ito" path="res://scenes/mouse.tscn" id="1_o5qli"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(421, 168)
+
 [node name="Node2D" type="Node2D" unique_id=676554429]
 
 [node name="Mouse" parent="." unique_id=518568340 instance=ExtResource("1_o5qli")]
 position = Vector2(140, 112)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1420957023]
+position = Vector2(140, 153)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1156094673]
+position = Vector2(178, 122)
+shape = SubResource("RectangleShape2D_g4v7s")

@@ -3,20 +3,51 @@
 [ext_resource type="Texture2D" uid="uid://wgm0jm2yx83l" path="res://assets/mouse.png" id="1_7u86s"]
 [ext_resource type="Script" uid="uid://mj7v5ye3u574" path="res://scenes/mouse.gd" id="1_ouscy"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_yuyyw"]
-size = Vector2(9, 24)
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 1.4142135
 
-[node name="Mouse" type="RigidBody2D" unique_id=359959234]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ouscy"]
+radius = 7.5
+height = 34.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xa71f"]
+radius = 4.5
+height = 26.0
+
+[node name="Mouse" type="Node2D" unique_id=656652013]
+
+[node name="Cursor" type="StaticBody2D" parent="." unique_id=1146592089]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cursor" unique_id=1870027292]
+position = Vector2(24, -21)
+shape = SubResource("CircleShape2D_g4v7s")
+disabled = true
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=359959234]
 input_pickable = true
 script = ExtResource("1_ouscy")
 
-[node name="EnvHitbox" type="CollisionShape2D" parent="." unique_id=894283532]
+[node name="Area2D" type="Area2D" parent="RigidBody2D" unique_id=987512681]
+position = Vector2(0, -1)
+
+[node name="CursorHitbox" type="CollisionShape2D" parent="RigidBody2D/Area2D" unique_id=894283532]
+position = Vector2(0, 0.5)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_ouscy")
+debug_color = Color(0.6891934, 0.30373484, 0.9791526, 0.41960785)
+
+[node name="EnvHitbox" type="CollisionShape2D" parent="RigidBody2D" unique_id=1571373447]
 position = Vector2(0, -0.5)
 rotation = -1.5707964
-shape = SubResource("RectangleShape2D_yuyyw")
+shape = SubResource("CapsuleShape2D_xa71f")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1160654426]
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D" unique_id=1160654426]
 texture = ExtResource("1_7u86s")
 
-[node name="PivotPoint" type="Node2D" parent="Sprite2D" unique_id=1375275105]
+[node name="PivotPoint" type="Node2D" parent="RigidBody2D/Sprite2D" unique_id=1375275105]
 position = Vector2(10, 3.5)
+
+[node name="PinJoint2D" type="PinJoint2D" parent="." unique_id=310223686]
+
+[connection signal="input_event" from="RigidBody2D/Area2D" to="RigidBody2D" method="_on_area_2d_input_event"]
