@@ -17,10 +17,9 @@ height = 26.0
 [node name="Mouse" type="Node2D" unique_id=656652013]
 
 [node name="Cursor" type="StaticBody2D" parent="." unique_id=1146592089]
-visible = false
+position = Vector2(22, -15)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Cursor" unique_id=1870027292]
-position = Vector2(24, -21)
 shape = SubResource("CircleShape2D_g4v7s")
 disabled = true
 
