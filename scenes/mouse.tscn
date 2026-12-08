@@ -1,17 +1,17 @@
 [gd_scene format=3 uid="uid://u148ny0v7ito"]
 
-[ext_resource type="Texture2D" uid="uid://wgm0jm2yx83l" path="res://assets/mouse.png" id="1_7u86s"]
 [ext_resource type="Script" uid="uid://mj7v5ye3u574" path="res://scenes/mouse.gd" id="1_ouscy"]
+[ext_resource type="Texture2D" uid="uid://d4dlc4gwrga4w" path="res://assets/mouse/mouse.png" id="2_ouscy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 1.4142135
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ouscy"]
-radius = 7.5
-height = 34.0
+radius = 10.5
+height = 48.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xa71f"]
-radius = 4.5
+radius = 5.0
 height = 26.0
 
 [node name="Mouse" type="Node2D" unique_id=656652013]
@@ -37,16 +37,18 @@ shape = SubResource("CapsuleShape2D_ouscy")
 debug_color = Color(0.6891934, 0.30373484, 0.9791526, 0.41960785)
 
 [node name="EnvHitbox" type="CollisionShape2D" parent="RigidBody2D" unique_id=1571373447]
-position = Vector2(0, -0.5)
+position = Vector2(-6, -1)
 rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_xa71f")
 
 [node name="Sprite2D" type="Sprite2D" parent="RigidBody2D" unique_id=1160654426]
-texture = ExtResource("1_7u86s")
+position = Vector2(-1, -2)
+texture = ExtResource("2_ouscy")
 
 [node name="PivotPoint" type="Node2D" parent="RigidBody2D/Sprite2D" unique_id=1375275105]
-position = Vector2(10, 3.5)
+position = Vector2(16, 5)
 
 [node name="PinJoint2D" type="PinJoint2D" parent="." unique_id=310223686]
+position = Vector2(0, -8)
 
 [connection signal="input_event" from="RigidBody2D/Area2D" to="RigidBody2D" method="_on_area_2d_input_event"]
