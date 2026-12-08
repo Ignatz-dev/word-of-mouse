@@ -39,3 +39,5 @@ texture = ExtResource("4_jyhfs")
 
 [node name="Crank" parent="." unique_id=583924614 instance=ExtResource("3_sugp2")]
 position = Vector2(511, 112)
+
+[connection signal="crank_tick" from="Crank" to="Door" method="_on_crank_crank_tick"]

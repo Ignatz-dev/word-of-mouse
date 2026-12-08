@@ -1,5 +1,7 @@
 extends Node2D
 
+signal crank_tick(direction: float)
+
 @export var tick_freq := 200.0
 
 var dragging := false
@@ -25,8 +27,9 @@ func _process(delta: float) -> void:
 		angular_velocity = angle_diff / delta
 		angular_sum += abs(angular_velocity)
 		if angular_sum > tick_freq:
+			#TODO: Add a noise here
 			angular_sum = 0.0
-			print("BOOOM %s" % sign(angular_velocity))
+			crank_tick.emit(sign(angular_velocity))
 		
 		global_rotation = target_angle
 	else:
