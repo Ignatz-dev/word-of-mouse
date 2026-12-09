@@ -19,6 +19,10 @@ func _process(delta: float) -> void:
 	if not crank.dragging:
 		_height_offset -= delta * fall_speed
 	
+	
+	crank.can_rotate_clockwise = not (crank.dragging and _height_offset == max_height)
+	crank.can_rotate_counterclockwise = not (crank.dragging and _height_offset == 0.0)
+
 	global_position.y = _init_height - clamp(_height_offset, 0, max_height)
 
 

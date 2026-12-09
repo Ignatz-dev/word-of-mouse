@@ -12,9 +12,22 @@ var dragging := false
 var angular_velocity := 0.0
 var angular_sum := 0.0
 
+var can_rotate_clockwise := true
+var can_rotate_counterclockwise := true
+
 var _rotation_offset := 0.0
 
 @onready var area_2d: Area2D = $Area2D
+
+func lock_mouse_to_handle() -> void:
+	var handle_position = get_global_mouse_position()
+	var handle_direction = Vector2.RIGHT.rotated(global_rotation)
+
+	var handle_distance = (handle_position - global_position).length()
+
+	var target_position = global_position + handle_direction * handle_distance
+
+	Input.warp_mouse(target_position)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -29,13 +42,23 @@ func _process(delta: float) -> void:
 		var angle_diff := angle_difference(global_rotation, target_angle)
 		
 		angular_velocity = angle_diff / delta
+		
+		var dir : float = sign(angular_velocity)
+		
+		if not can_rotate_clockwise and dir == 1.0:
+			_rotation_offset = global_rotation - mouse_angle
+			return
+		if not can_rotate_counterclockwise and dir == -1.0:
+			_rotation_offset = global_rotation - mouse_angle
+			return
+		
 		crank_rotated.emit(angular_velocity)
 		angular_sum += abs(angle_diff)
 		
 		if angular_sum >= tick_angle:
 			#TODO: Add a noise here
 			angular_sum -= tick_angle
-			crank_tick.emit(sign(angular_velocity))
+			crank_tick.emit(dir)
 		
 		global_rotation = target_angle
 	else:
