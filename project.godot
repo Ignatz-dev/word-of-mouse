@@ -30,6 +30,11 @@ Fullscreen={
 ]
 }
 
+[layer_names]
+
+2d_physics/layer_1="cursor"
+2d_physics/layer_2="mouse"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

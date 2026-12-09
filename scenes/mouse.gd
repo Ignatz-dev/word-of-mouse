@@ -1,6 +1,8 @@
 extends RigidBody2D
 
-@onready var cursor: StaticBody2D = $"../Cursor"
+@export var max_throw_speed: float = 2500.0
+
+@onready var cursor: CharacterBody2D = $"../Cursor"
 @onready var pin_joint_2d: PinJoint2D = $"../PinJoint2D"
 @onready var pivot_point: Node2D = $Sprite2D/PivotPoint
 
@@ -19,10 +21,23 @@ func setup_pin_joint(enabled: bool):
 		pin_joint_2d.node_b = NodePath("")
 
 func _physics_process(delta: float) -> void:
-	cursor.global_position = get_global_mouse_position()
+	if dragging:
+		cursor.set_collision_mask_value(1, true)
+	else:
+		cursor.set_collision_mask_value(1, false)
+	
+	var mouse_position = get_global_mouse_position()
+	var movement = mouse_position - cursor.global_position
+
+	cursor.velocity = movement / delta
+	cursor.move_and_slide()
 	
 	if dragging:
 		pin_joint_2d.global_position = pivot_point.global_position
+
+func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+	if state.linear_velocity.length() > max_throw_speed:
+		state.linear_velocity = state.linear_velocity.limit_length(max_throw_speed)
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and dragging and not event.is_pressed():

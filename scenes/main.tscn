@@ -20,6 +20,8 @@ position = Vector2(140, 112)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1420957023]
 position = Vector2(140, 153)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1156094673]
 position = Vector2(161, 142)
@@ -27,6 +29,8 @@ shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="Door" type="StaticBody2D" parent="." unique_id=318176250]
 position = Vector2(494, 171)
+collision_layer = 3
+collision_mask = 3
 script = ExtResource("3_tbgi4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Door" unique_id=1702165506]
