@@ -2,7 +2,7 @@ extends StaticBody2D
 
 @export var max_height := 120.0
 @export var step := 5.0
-@export var fall_speed := 120.0
+@export var fall_speed := 100.0
 
 @onready var crank: Node2D = $"../Crank"
 
