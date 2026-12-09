@@ -1,8 +1,12 @@
 extends Node2D
 
 signal crank_tick(direction: float)
+signal crank_rotated(velocity: float)
 
-@export var tick_freq := 200.0
+#represents how many ticks in a 360 turn
+@export var tick_freq := 8.0
+
+var tick_angle := TAU / tick_freq
 
 var dragging := false
 var angular_velocity := 0.0
@@ -17,18 +21,20 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if dragging:
 		var mouse_angle := (get_global_mouse_position() - global_position).angle()
 		var target_angle := mouse_angle + _rotation_offset
 		
 		var angle_diff := angle_difference(global_rotation, target_angle)
+		
 		angular_velocity = angle_diff / delta
-		angular_sum += abs(angular_velocity)
-		if angular_sum > tick_freq:
+		crank_rotated.emit(angular_velocity)
+		angular_sum += abs(angle_diff)
+		
+		if angular_sum >= tick_angle:
 			#TODO: Add a noise here
-			angular_sum = 0.0
+			angular_sum -= tick_angle
 			crank_tick.emit(sign(angular_velocity))
 		
 		global_rotation = target_angle

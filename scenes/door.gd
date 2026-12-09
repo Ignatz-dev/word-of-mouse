@@ -1,7 +1,8 @@
 extends StaticBody2D
 
 @export var max_height := 120.0
-@export var step := 10.0
+@export var step := 5.0
+@export var fall_speed := 120.0
 
 @onready var crank: Node2D = $"../Crank"
 
@@ -15,6 +16,9 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if not crank.dragging:
+		_height_offset -= delta * fall_speed
+	
 	global_position.y = _init_height - clamp(_height_offset, 0, max_height)
 
 
