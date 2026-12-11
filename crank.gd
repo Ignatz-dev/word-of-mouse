@@ -1,7 +1,7 @@
 extends Node2D
 
 signal crank_tick(direction: float)
-signal crank_rotated(velocity: float)
+signal crank_rotated(dt_velocity: float)
 
 #represents how many ticks in a 360 turn
 @export var tick_freq := 8.0
@@ -52,7 +52,7 @@ func _process(delta: float) -> void:
 			_rotation_offset = global_rotation - mouse_angle
 			return
 		
-		crank_rotated.emit(angular_velocity)
+		crank_rotated.emit(angular_velocity * delta)
 		angular_sum += abs(angle_diff)
 		
 		if angular_sum >= tick_angle:

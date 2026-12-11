@@ -6,12 +6,15 @@
 
 [node name="Cat" type="Node2D" unique_id=1248653097]
 script = ExtResource("1_myi5k")
+window_space = 0.75
 
 [node name="Window" parent="." unique_id=335721261 instance=ExtResource("2_t8pth")]
+z_index = 100
+position = Vector2(28.957338, 13.906447)
 window_width = 89.0
 window_height = 64.0
 
-[node name="Sprite2D" type="Sprite2D" parent="Window" unique_id=1672017717]
-position = Vector2(-4.7683716e-07, 5)
-scale = Vector2(0.3359375, 0.26562497)
+[node name="Sprite2D" type="Sprite2D" parent="Window" unique_id=319292612]
+position = Vector2(0.02708435, 4.9668655)
+scale = Vector2(0.3122884, 0.3122884)
 texture = ExtResource("3_7vi38")

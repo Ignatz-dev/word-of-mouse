@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dh4jvvva0uvay"]
 
+[ext_resource type="Script" uid="uid://bd1vodkdokngh" path="res://scenes/conveyor.gd" id="1_54w8r"]
 [ext_resource type="PackedScene" uid="uid://dggeu6pj31re4" path="res://scenes/window.tscn" id="1_kqxj7"]
+[ext_resource type="Texture2D" uid="uid://bcnk6xev6gwin" path="res://icon.svg" id="3_54w8r"]
 [ext_resource type="PackedScene" uid="uid://cylyi2kyg0y7s" path="res://scenes/crank.tscn" id="3_mfjcm"]
 [ext_resource type="Texture2D" uid="uid://bh0m0lqrt1g1a" path="res://assets/conveyor.png" id="3_osxxb"]
 
@@ -8,22 +10,31 @@
 size = Vector2(640, 100)
 
 [node name="Conveyor" type="Node2D" unique_id=55051759]
+script = ExtResource("1_54w8r")
 
 [node name="Window" parent="." unique_id=335721261 instance=ExtResource("1_kqxj7")]
 window_width = 640.0
 window_height = 100.0
 
-[node name="Sprite2D" type="Sprite2D" parent="Window" unique_id=771241722]
+[node name="ConveyorSprite" type="Sprite2D" parent="Window" unique_id=771241722]
 position = Vector2(-47, 4)
 texture = ExtResource("3_osxxb")
+
+[node name="MachineSprite" type="Sprite2D" parent="Window" unique_id=1642893221]
+position = Vector2(256.49997, -1.0000019)
+scale = Vector2(0.61718774, 0.484375)
+texture = ExtResource("3_54w8r")
 
 [node name="Crank" parent="Window" unique_id=583924614 instance=ExtResource("3_mfjcm")]
 position = Vector2(252, -2.9999995)
 scale = Vector2(2, 2)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1356658121]
+visible = false
 collision_layer = 3
 collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1706039346]
 shape = SubResource("RectangleShape2D_g4v7s")
+
+[connection signal="crank_rotated" from="Window/Crank" to="." method="_on_crank_crank_rotated"]
