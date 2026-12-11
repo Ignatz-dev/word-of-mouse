@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cpi7ai8ndw3w3"]
+
+[ext_resource type="Script" uid="uid://dkl431iqnik4b" path="res://scenes/cat.gd" id="1_myi5k"]
+[ext_resource type="PackedScene" uid="uid://dggeu6pj31re4" path="res://scenes/window.tscn" id="2_t8pth"]
+[ext_resource type="Texture2D" uid="uid://bcnk6xev6gwin" path="res://icon.svg" id="3_7vi38"]
+
+[node name="Cat" type="Node2D" unique_id=1248653097]
+script = ExtResource("1_myi5k")
+
+[node name="Window" parent="." unique_id=335721261 instance=ExtResource("2_t8pth")]
+window_width = 89.0
+window_height = 64.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Window" unique_id=1672017717]
+position = Vector2(-4.7683716e-07, 5)
+scale = Vector2(0.3359375, 0.26562497)
+texture = ExtResource("3_7vi38")

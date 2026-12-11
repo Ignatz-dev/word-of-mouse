@@ -39,12 +39,12 @@ shape = SubResource("CapsuleShape2D_ouscy")
 debug_color = Color(0.6891934, 0.30373484, 0.9791526, 0.41960785)
 
 [node name="EnvHitbox" type="CollisionShape2D" parent="RigidBody2D" unique_id=1571373447]
-position = Vector2(-6, -1)
+position = Vector2(-4, 0)
 rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_xa71f")
 
 [node name="Sprite2D" type="Sprite2D" parent="RigidBody2D" unique_id=1160654426]
-position = Vector2(-1, -2)
+position = Vector2(-1, -1)
 texture = ExtResource("2_ouscy")
 
 [node name="PivotPoint" type="Node2D" parent="RigidBody2D/Sprite2D" unique_id=1375275105]
