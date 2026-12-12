@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://csmqe6qxqfbhk"]
+
+[ext_resource type="Texture2D" uid="uid://bcnk6xev6gwin" path="res://icon.svg" id="1_flncu"]
+
+[node name="ConveyorItem" type="Node2D" unique_id=1747408513]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=600060421]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_flncu")

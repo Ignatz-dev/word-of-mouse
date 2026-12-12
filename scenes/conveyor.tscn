@@ -20,13 +20,16 @@ window_height = 100.0
 position = Vector2(-47, 4)
 texture = ExtResource("3_osxxb")
 
-[node name="MachineSprite" type="Sprite2D" parent="Window" unique_id=1642893221]
-position = Vector2(256.49997, -1.0000019)
-scale = Vector2(0.61718774, 0.484375)
+[node name="ItemSpawner" type="Node2D" parent="Window" unique_id=1968657639]
+position = Vector2(233, -7)
+
+[node name="MachineSprite" type="Sprite2D" parent="Window/ItemSpawner" unique_id=1642893221]
+position = Vector2(17.000002, 11)
+scale = Vector2(0.54785156, 0.5035244)
 texture = ExtResource("3_54w8r")
 
 [node name="Crank" parent="Window" unique_id=583924614 instance=ExtResource("3_mfjcm")]
-position = Vector2(252, -2.9999995)
+position = Vector2(252, 4)
 scale = Vector2(2, 2)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1356658121]
