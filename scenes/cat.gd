@@ -36,6 +36,10 @@ var laser_window_spawned := false
 @onready var cat_head: Node2D = $Window
 @onready var mouse: Node2D = $"../Mouse"
 
+@onready var center_cat_perch: Node2D = $"../CenterCatPerch"
+@onready var left_cat_perch: Node2D = $"../LeftCatPerch"
+@onready var right_cat_perch: Node2D = $"../RightCatPerch"
+
 var frame_count := 0.0
 var points = []
 
@@ -104,16 +108,17 @@ func _process(delta: float) -> void:
 		if attack_cd == 0:
 			var attack = randi_range(1, 2)
 			if attack == 1:
-				state = CAT_STATES.ATTACK_LASER
+				state = CAT_STATES.ATTACK_SUCK
+				#state = CAT_STATES.ATTACK_LASER
 				attack_timer = laser_attack_duration
 			elif attack == 2:
-				state = CAT_STATES.ATTACK_LASER
-				attack_timer = 3.0
-				#state = CAT_STATES.ATTACK_SUCK
+				state = CAT_STATES.ATTACK_SUCK
+				attack_timer = 20.0
+	
+	if attack_timer > 0:
+		attack_timer = max(attack_timer - delta, 0)
 	
 	if state == CAT_STATES.ATTACK_LASER:
-		attack_timer = max(attack_timer - delta, 0)
-		
 		if attack_timer < laser_attack_duration * 0.65:
 			if not laser_window_spawned:
 				laser_window_spawned = true
@@ -126,6 +131,21 @@ func _process(delta: float) -> void:
 				laser_window_spawned = false
 				state = CAT_STATES.IDLE
 	
+	if state == CAT_STATES.ATTACK_SUCK:
+		print(attack_timer)
+		if global_position != left_cat_perch.global_position and global_position != right_cat_perch.global_position:
+			elipse_size = 30.0
+			elipse_x_stretch = 0.5
+			window_space = 0.0
+			
+			var side = randi_range(1, 2)
+			if side == 1:
+				global_position = left_cat_perch.global_position
+			elif side == 2:
+				global_position = right_cat_perch.global_position
+		
+		if attack_timer == 0.0:
+				state = CAT_STATES.IDLE
 
 #temporary function for previewing the loop, remove l8r
 func _draw():
