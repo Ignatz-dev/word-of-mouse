@@ -8,6 +8,7 @@ var laser_timer := 0.0
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var animated_sprite_2d: AnimatedSprite2D = $Window/AnimatedSprite2D
 @onready var area_2d: Area2D = $Window/Area2D
+@onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
 
 func _ready() -> void:
 	laser_timer = laser_duration
@@ -29,6 +30,8 @@ func _process(delta: float) -> void:
 			animation_player.speed_scale = 1.0
 			animation_player.play("laser_fire")
 			area_2d.monitoring = true
+			audio_stream_player.pitch_scale = 1
+			audio_stream_player.play()
 	
 	if laser_timer == 0.0:
 		laser_timer = -1

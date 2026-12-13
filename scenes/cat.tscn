@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://dggeu6pj31re4" path="res://scenes/window.tscn" id="2_t8pth"]
 [ext_resource type="Texture2D" uid="uid://ko8xend2dnyp" path="res://assets/colonthree/faceplates.png" id="3_t8pth"]
 [ext_resource type="Script" uid="uid://i5sgutof2mtu" path="res://scenes/cat_hitbox.gd" id="4_7vi38"]
+[ext_resource type="AudioStream" uid="uid://dyqj0exagptb3" path="res://assets/sfx/meow.ogg" id="5_cxap7"]
+[ext_resource type="AudioStream" uid="uid://csy5d4ejpkqxu" path="res://assets/sfx/boom1.ogg" id="6_o55mh"]
+[ext_resource type="AudioStream" uid="uid://7oym6lcdv66e" path="res://assets/sfx/boom2.ogg" id="7_ic5u8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7vi38"]
 atlas = ExtResource("3_t8pth")
@@ -248,6 +251,11 @@ _data = {
 &"succ": SubResource("Animation_v4p53")
 }
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_tol8a"]
+streams_count = 2
+stream_0/stream = ExtResource("6_o55mh")
+stream_1/stream = ExtResource("7_ic5u8")
+
 [node name="Cat" type="Node2D" unique_id=1248653097]
 script = ExtResource("1_myi5k")
 window_space = 1.5
@@ -274,3 +282,9 @@ shape = SubResource("RectangleShape2D_t8pth")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=407272125]
 libraries/ = SubResource("AnimationLibrary_32af4")
+
+[node name="Meow" type="AudioStreamPlayer" parent="." unique_id=1991399913]
+stream = ExtResource("5_cxap7")
+
+[node name="Boom" type="AudioStreamPlayer" parent="." unique_id=11553041]
+stream = SubResource("AudioStreamRandomizer_tol8a")

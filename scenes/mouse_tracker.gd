@@ -8,6 +8,7 @@ var invincible := false
 
 @onready var rigid_body_2d: RigidBody2D = $RigidBody2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var audio_stream_player_2d: AudioStreamPlayer2D = $"../AudioStreamPlayer2D"
 
 func hurt() -> void:
 	if invincible:
@@ -15,8 +16,10 @@ func hurt() -> void:
 	
 	lives -= 1
 	
+	audio_stream_player_2d.play()
+	
 	if lives <= 0:
-		#dogameover
+		queue_free()
 		return
 	
 	invincible = true

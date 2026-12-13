@@ -4,6 +4,9 @@
 [ext_resource type="Script" uid="uid://bno0sdaq6uyk5" path="res://scenes/mouse_tracker.gd" id="1_xa71f"]
 [ext_resource type="Texture2D" uid="uid://d4dlc4gwrga4w" path="res://assets/mouse/mouse.png" id="2_ouscy"]
 [ext_resource type="Script" uid="uid://bmkltk5ptfdt6" path="res://scenes/mouse_hitbox.gd" id="3_iog6k"]
+[ext_resource type="AudioStream" uid="uid://cdoahg51plqo4" path="res://assets/sfx/squeak1.ogg" id="5_lbrf4"]
+[ext_resource type="AudioStream" uid="uid://c3akq1a0tu23d" path="res://assets/sfx/squeak2.ogg" id="6_yockl"]
+[ext_resource type="AudioStream" uid="uid://3j6nop4nlej8" path="res://assets/sfx/squeak3.ogg" id="7_eyfc5"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 1.4142135
@@ -54,6 +57,12 @@ _data = {
 &"invincible": SubResource("Animation_iog6k")
 }
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_j3q0h"]
+streams_count = 3
+stream_0/stream = ExtResource("5_lbrf4")
+stream_1/stream = ExtResource("6_yockl")
+stream_2/stream = ExtResource("7_eyfc5")
+
 [node name="Mouse" type="Node2D" unique_id=656652013]
 script = ExtResource("1_xa71f")
 
@@ -101,5 +110,8 @@ softness = 0.5
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1469204280]
 libraries/ = SubResource("AnimationLibrary_dexx5")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=868808158]
+stream = SubResource("AudioStreamRandomizer_j3q0h")
 
 [connection signal="input_event" from="RigidBody2D/Area2D" to="RigidBody2D" method="_on_area_2d_input_event"]

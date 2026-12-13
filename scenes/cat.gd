@@ -44,6 +44,7 @@ var swallowed_mouse := false
 @onready var center_cat_perch: Node2D = $"../CenterCatPerch"
 @onready var left_cat_perch: Node2D = $"../LeftCatPerch"
 @onready var right_cat_perch: Node2D = $"../RightCatPerch"
+@onready var meow: AudioStreamPlayer = $Meow
 
 var frame_count := 0.0
 var points = []
@@ -150,6 +151,7 @@ func _process(delta: float) -> void:
 		attack_cd = max(attack_cd - delta, 0)
 		#print(attack_cd)
 		if attack_cd == 0:
+			meow.play()
 			var attack = randi_range(1, 2)
 			if attack == 1:
 				state = CAT_STATES.ATTACK_LASER

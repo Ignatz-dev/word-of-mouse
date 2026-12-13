@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://fcy264f8cnw7" path="res://crank.gd" id="1_3swjn"]
 [ext_resource type="Texture2D" uid="uid://vyontrhnlsux" path="res://assets/crank.png" id="2_3swjn"]
+[ext_resource type="AudioStream" uid="uid://cs112df3mf18s" path="res://assets/sfx/crank.ogg" id="3_wpkqb"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3swjn"]
 radius = 9.219547
@@ -18,5 +19,8 @@ texture = ExtResource("2_3swjn")
 position = Vector2(9.999998, 11)
 rotation = -0.7853982
 shape = SubResource("CircleShape2D_3swjn")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=384572826]
+stream = ExtResource("3_wpkqb")
 
 [connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]

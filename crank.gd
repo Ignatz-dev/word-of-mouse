@@ -18,6 +18,7 @@ var can_rotate_counterclockwise := true
 var _rotation_offset := 0.0
 
 @onready var area_2d: Area2D = $Area2D
+@onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
 
 func lock_mouse_to_handle() -> void:
 	var handle_position = get_global_mouse_position()
@@ -56,9 +57,11 @@ func _process(delta: float) -> void:
 		angular_sum += abs(angle_diff)
 		
 		if angular_sum >= tick_angle:
-			#TODO: Add a noise here
 			angular_sum -= tick_angle
 			crank_tick.emit(dir)
+			if not audio_stream_player.playing:
+				audio_stream_player.pitch_scale = 1 + 0.2*dir
+				audio_stream_player.play()
 		
 		global_rotation = target_angle
 	else:
