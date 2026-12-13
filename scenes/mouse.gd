@@ -5,6 +5,7 @@ extends RigidBody2D
 @onready var cursor: CharacterBody2D = $"../Cursor"
 @onready var pin_joint_2d: PinJoint2D = $"../PinJoint2D"
 @onready var pivot_point: Node2D = $Sprite2D/PivotPoint
+@onready var mouse: Node2D = $".."
 
 var dragging := false
 
@@ -20,6 +21,9 @@ func setup_pin_joint(enabled: bool):
 		pin_joint_2d.node_a = NodePath("")
 		pin_joint_2d.node_b = NodePath("")
 
+func _ready() -> void:
+	z_index = 1000
+
 func _physics_process(delta: float) -> void:
 	if dragging:
 		cursor.set_collision_mask_value(1, true)
@@ -31,6 +35,11 @@ func _physics_process(delta: float) -> void:
 
 	cursor.velocity = movement / delta
 	cursor.move_and_slide()
+	
+	if (global_position.x < -20 or global_position.x > 660) or (global_position.y < -20 or global_position.y > 380):
+		#print(global_position)
+		linear_velocity = Vector2.ZERO
+		global_position = Vector2(320, 180)
 	
 	if dragging:
 		pin_joint_2d.global_position = pivot_point.global_position

@@ -21,6 +21,7 @@ func _ready() -> void:
 		return
 		
 	rotation = 0
+	scale = Vector2.ZERO
 	visible = false
 	#remove this eventually so that we can open windows on our own
 	open()
@@ -28,10 +29,10 @@ func _ready() -> void:
 func _update_rect() -> void:
 	if not is_node_ready():
 		return
+	if not is_instance_valid(nine_patch_rect):
+		return
+		
 	nine_patch_rect.size = Vector2(window_width, window_height)
-	nine_patch_rect.position = -nine_patch_rect.size / 2.0
-
-func _process(_delta: float) -> void:
 	nine_patch_rect.position = -nine_patch_rect.size / 2.0
 
 func open() -> void:

@@ -1,6 +1,8 @@
 @tool
 extends Node2D
 
+enum CAT_STATES {IDLE, ATTACK_LASER, ATTACK_SUCK, DEFEAT}
+
 @export var elipse_size : float = 100.0:
 	set(v):
 		elipse_size = v
@@ -14,10 +16,25 @@ extends Node2D
 @export var window_space := 1.0
 
 var window_scene = load("res://scenes/window.tscn")
+var laser_window_scene = load("res://scenes/laser_window.tscn")
+
 var segmentCount := 12
 var windows: Array[Node2D] = []
+var state := CAT_STATES.IDLE
+
+var min_attack_cd := 5.0
+var max_attack_cd := 8.0
+
+var attack_cd := -1.0
+
+var laser_attack_duration := 5.0
+var attack_timer := 0.0
+
+var laser_windows : Array[Node2D] = []
+var laser_window_spawned := false
 
 @onready var cat_head: Node2D = $Window
+@onready var mouse: Node2D = $"../Mouse"
 
 var frame_count := 0.0
 var points = []
@@ -56,13 +73,59 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	frame_count += move_speed * delta * TAU
+	if state == CAT_STATES.DEFEAT:
+		#stuff
+		return
+	
+	if state == CAT_STATES.ATTACK_LASER:
+		frame_count += move_speed * delta * TAU #* 0.35
+	else:
+		frame_count += move_speed * delta * TAU
+	
 	if frame_count >= TAU:
 		frame_count = 0.0
+	
 	cat_head.position = lemniscate_of_bernoulli(frame_count, elipse_size)
 	for i in range(windows.size()):
 		var window = windows[i]
 		window.position = lemniscate_of_bernoulli(frame_count - (i*window_space / 100.0 * TAU), elipse_size)
+	
+	if Engine.is_editor_hint():
+		return
+	
+	if state == CAT_STATES.IDLE and attack_cd <= 0:
+		attack_cd = randf_range(min_attack_cd, max_attack_cd)
+		#print("ATTACK COOLDOWN:")
+		#print(attack_cd)
+	
+	if state == CAT_STATES.IDLE and attack_cd > 0:
+		attack_cd = max(attack_cd - delta, 0)
+		#print(attack_cd)
+		if attack_cd == 0:
+			var attack = randi_range(1, 2)
+			if attack == 1:
+				state = CAT_STATES.ATTACK_LASER
+				attack_timer = laser_attack_duration
+			elif attack == 2:
+				state = CAT_STATES.ATTACK_LASER
+				attack_timer = 3.0
+				#state = CAT_STATES.ATTACK_SUCK
+	
+	if state == CAT_STATES.ATTACK_LASER:
+		attack_timer = max(attack_timer - delta, 0)
+		
+		if attack_timer < laser_attack_duration * 0.65:
+			if not laser_window_spawned:
+				laser_window_spawned = true
+				var laser_window = laser_window_scene.instantiate()
+				add_child(laser_window)
+				laser_window.global_position = Vector2(mouse.rigid_body_2d.global_position.x, 265)
+				laser_windows.append(laser_window)
+			
+			if attack_timer == 0.0:
+				laser_window_spawned = false
+				state = CAT_STATES.IDLE
+	
 
 #temporary function for previewing the loop, remove l8r
 func _draw():
