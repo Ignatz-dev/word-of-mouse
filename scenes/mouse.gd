@@ -5,7 +5,6 @@ extends RigidBody2D
 @onready var cursor: CharacterBody2D = $"../Cursor"
 @onready var pin_joint_2d: PinJoint2D = $"../PinJoint2D"
 @onready var pivot_point: Node2D = $Sprite2D/PivotPoint
-@onready var mouse: Node2D = $".."
 
 var dragging := false
 

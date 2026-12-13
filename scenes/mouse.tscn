@@ -15,6 +15,44 @@ height = 48.0
 radius = 5.0
 height = 26.0
 
+[sub_resource type="Animation" id="Animation_xa71f"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RigidBody2D/Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_iog6k"]
+resource_name = "invincible"
+length = 0.15
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RigidBody2D/Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 1), Color(0.54497427, 0.5449743, 0.5449741, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dexx5"]
+_data = {
+&"RESET": SubResource("Animation_xa71f"),
+&"invincible": SubResource("Animation_iog6k")
+}
+
 [node name="Mouse" type="Node2D" unique_id=656652013]
 script = ExtResource("1_xa71f")
 
@@ -58,5 +96,8 @@ position = Vector2(16, 5)
 [node name="PinJoint2D" type="PinJoint2D" parent="." unique_id=310223686]
 position = Vector2(0, -8)
 softness = 0.5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1469204280]
+libraries/ = SubResource("AnimationLibrary_dexx5")
 
 [connection signal="input_event" from="RigidBody2D/Area2D" to="RigidBody2D" method="_on_area_2d_input_event"]
