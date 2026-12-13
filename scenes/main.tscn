@@ -18,15 +18,14 @@ normal = Vector2(-1, 0)
 script = ExtResource("1_0wfyh")
 
 [node name="Mouse" parent="." unique_id=518568340 instance=ExtResource("1_o5qli")]
-position = Vector2(321, 216)
+position = Vector2(308, 223)
 
 [node name="Conveyor" parent="." unique_id=55051759 instance=ExtResource("6_tefeu")]
 position = Vector2(320, 310)
 
 [node name="Cat" parent="." unique_id=1248653097 instance=ExtResource("4_jyhfs")]
-position = Vector2(328, 94)
+position = Vector2(319, 94)
 elipse_size = 110.0
-window_space = 1.5
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1509541693]
 position = Vector2(320, 0)
@@ -51,3 +50,12 @@ collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=1668502664]
 shape = SubResource("WorldBoundaryShape2D_tbgi4")
+
+[node name="CenterCatPerch" type="Node2D" parent="." unique_id=172795638]
+position = Vector2(320, 94)
+
+[node name="LeftCatPerch" type="Node2D" parent="." unique_id=120328771]
+position = Vector2(72, 210)
+
+[node name="RightCatPerch" type="Node2D" parent="." unique_id=21141737]
+position = Vector2(568, 210)

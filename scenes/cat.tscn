@@ -6,11 +6,11 @@
 
 [node name="Cat" type="Node2D" unique_id=1248653097]
 script = ExtResource("1_myi5k")
-window_space = 0.75
+window_space = 1.5
 
 [node name="Window" parent="." unique_id=335721261 instance=ExtResource("2_t8pth")]
 z_index = 100
-position = Vector2(-85.23024, -31.854704)
+position = Vector2(-191.92775, -15.9385195)
 window_width = 89.0
 window_height = 64.0
 
