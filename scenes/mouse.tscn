@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://mj7v5ye3u574" path="res://scenes/mouse.gd" id="1_ouscy"]
 [ext_resource type="Script" uid="uid://bno0sdaq6uyk5" path="res://scenes/mouse_tracker.gd" id="1_xa71f"]
 [ext_resource type="Texture2D" uid="uid://d4dlc4gwrga4w" path="res://assets/mouse/mouse.png" id="2_ouscy"]
+[ext_resource type="Script" uid="uid://bmkltk5ptfdt6" path="res://scenes/mouse_hitbox.gd" id="3_iog6k"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 1.4142135
@@ -74,6 +75,7 @@ max_throw_speed = 1500.0
 
 [node name="Area2D" type="Area2D" parent="RigidBody2D" unique_id=987512681]
 position = Vector2(0, -1)
+script = ExtResource("3_iog6k")
 
 [node name="CursorHitbox" type="CollisionShape2D" parent="RigidBody2D/Area2D" unique_id=894283532]
 position = Vector2(0, 0.5)

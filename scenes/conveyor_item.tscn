@@ -1,9 +1,137 @@
 [gd_scene format=3 uid="uid://csmqe6qxqfbhk"]
 
-[ext_resource type="Texture2D" uid="uid://bcnk6xev6gwin" path="res://icon.svg" id="1_flncu"]
+[ext_resource type="Script" uid="uid://boj5tnn3owdyn" path="res://scenes/conveyor_item.gd" id="1_uras8"]
+[ext_resource type="Texture2D" uid="uid://bin2fkxi3mu2c" path="res://assets/items/itemicon_bomb.png" id="2_uras8"]
 
-[node name="ConveyorItem" type="Node2D" unique_id=1747408513]
+[sub_resource type="Animation" id="Animation_uras8"]
+resource_name = "RESET"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_rfoiq"]
+resource_name = "item_drop"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1.5, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.8, 0.8)]
+}
+
+[sub_resource type="Animation" id="Animation_flncu"]
+resource_name = "item_trash"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(0.5, 1.5, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-30, -29), Vector2(-60, 2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.16580628, -0.87266463]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.9, 0.9), Vector2(0.5, 0.5)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.35531366, 0.35531357, 0.3553134, 0.8039216)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_uras8"]
+_data = {
+&"RESET": SubResource("Animation_uras8"),
+&"item_drop": SubResource("Animation_rfoiq"),
+&"item_trash": SubResource("Animation_flncu")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uras8"]
+radius = 17.0
+
+[node name="ConveyorItem" type="Area2D" unique_id=1415722772]
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("1_uras8")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=600060421]
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("1_flncu")
+texture = ExtResource("2_uras8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1434284833]
+libraries/ = SubResource("AnimationLibrary_uras8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1473119261]
+shape = SubResource("CircleShape2D_uras8")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

@@ -18,6 +18,7 @@ enum CAT_STATES {IDLE, ATTACK_LASER, ATTACK_SUCK, DEFEAT}
 var window_scene = load("res://scenes/window.tscn")
 var laser_window_scene = load("res://scenes/laser_window.tscn")
 
+var difficulty := 0.0
 
 var segmentCount := 12
 var lives := segmentCount
@@ -30,7 +31,7 @@ var max_attack_cd := 8.0
 var attack_cd := -1.0
 
 var laser_attack_duration := 5.0
-var succ_attack_duration := 15.0
+var succ_attack_duration := 8.0
 var attack_timer := 0.0
 
 var laser_window_spawned := false
@@ -48,14 +49,30 @@ var frame_count := 0.0
 var points = []
 
 func play_anim_based_on_lives():
-	if lives == 0:
+	if lives <= 0:
 		animation_player.play("defeat")
+		state = CAT_STATES.DEFEAT
 	elif lives == 1:
 		animation_player.play("1")
 	elif lives == 2:
 		animation_player.play("2")
 	else:
 		animation_player.play("3")
+
+func take_damage():
+	lives -= 1
+	difficulty = (12.0 - lives) / 12.0
+	
+	move_speed = 0.1 + 0.1 * difficulty
+	min_attack_cd = 5.0 - 1.5 * difficulty
+	max_attack_cd = 8.0 - 2 * difficulty
+	
+	if windows.size() > 0:
+		var window = windows.pop_back()
+		window.free_on_close = true
+		window.close()
+	
+	play_anim_based_on_lives()
 
 func _setup_curve():
 	points.clear()
@@ -92,7 +109,8 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if state == CAT_STATES.DEFEAT:
-		#stuff
+		if not animation_player.current_animation == "defeat":
+			animation_player.play("defeat")
 		return
 	
 	if state == CAT_STATES.ATTACK_LASER:
@@ -132,7 +150,7 @@ func _process(delta: float) -> void:
 		attack_cd = max(attack_cd - delta, 0)
 		#print(attack_cd)
 		if attack_cd == 0:
-			var attack = randi_range(2, 2) #REMEMBER TO CHANGE THIS BACK!!!!!!
+			var attack = randi_range(1, 2)
 			if attack == 1:
 				state = CAT_STATES.ATTACK_LASER
 				attack_timer = laser_attack_duration
@@ -174,7 +192,7 @@ func _process(delta: float) -> void:
 			
 			cat_head.open()
 		
-		if floorf(attack_timer) == roundf(succ_attack_duration * 0.65) and not animation_player.current_animation == "succ":
+		if floorf(attack_timer) == roundf(succ_attack_duration * 0.45) and not animation_player.current_animation == "succ":
 			animation_player.play("succ")
 		
 		if animation_player.current_animation == "succ":
@@ -184,7 +202,7 @@ func _process(delta: float) -> void:
 			var dist := direction.length()
 			direction.y *= 4.0
 			
-			var t := 3.0 * ((succ_attack_duration-attack_timer)/succ_attack_duration * 1.5)
+			var t := 3.0 * ((succ_attack_duration-attack_timer)/succ_attack_duration * 1.2)
 			mouse_body.apply_central_force(direction * t)
 			
 			if dist < 50.0:
