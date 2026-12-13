@@ -14,6 +14,9 @@ extends Node2D
 		window_height = v
 		_update_rect()
 
+var is_closed := false
+var free_on_close := false
+
 func _ready() -> void:
 	_update_rect()
 	
@@ -50,6 +53,9 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 		return
 	
 	if anim_name == "window_open":
+		is_closed = false
 		animation_player.play("window_idle")
 	elif anim_name == "window_close":
-		queue_free()
+		is_closed = true
+		if free_on_close:
+			queue_free()

@@ -18,7 +18,9 @@ enum CAT_STATES {IDLE, ATTACK_LASER, ATTACK_SUCK, DEFEAT}
 var window_scene = load("res://scenes/window.tscn")
 var laser_window_scene = load("res://scenes/laser_window.tscn")
 
+
 var segmentCount := 12
+var lives := segmentCount
 var windows: Array[Node2D] = []
 var state := CAT_STATES.IDLE
 
@@ -28,11 +30,13 @@ var max_attack_cd := 8.0
 var attack_cd := -1.0
 
 var laser_attack_duration := 5.0
+var succ_attack_duration := 15.0
 var attack_timer := 0.0
 
-var laser_windows : Array[Node2D] = []
 var laser_window_spawned := false
+var swallowed_mouse := false
 
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var cat_head: Node2D = $Window
 @onready var mouse: Node2D = $"../Mouse"
 
@@ -42,6 +46,16 @@ var laser_window_spawned := false
 
 var frame_count := 0.0
 var points = []
+
+func play_anim_based_on_lives():
+	if lives == 0:
+		animation_player.play("defeat")
+	elif lives == 1:
+		animation_player.play("1")
+	elif lives == 2:
+		animation_player.play("2")
+	else:
+		animation_player.play("3")
 
 func _setup_curve():
 	points.clear()
@@ -97,6 +111,18 @@ func _process(delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
 	
+	if state == CAT_STATES.IDLE and cat_head.is_closed:
+		global_position = center_cat_perch.global_position
+		
+		play_anim_based_on_lives()
+		elipse_size = 110.0
+		elipse_x_stretch = 2.0
+		window_space = 1.5
+		cat_head.open()
+		for i in range(windows.size()):
+			var window = windows[i]
+			window.open()
+	
 	if state == CAT_STATES.IDLE and attack_cd <= 0:
 		attack_cd = randf_range(min_attack_cd, max_attack_cd)
 		#print("ATTACK COOLDOWN:")
@@ -106,14 +132,18 @@ func _process(delta: float) -> void:
 		attack_cd = max(attack_cd - delta, 0)
 		#print(attack_cd)
 		if attack_cd == 0:
-			var attack = randi_range(1, 2)
+			var attack = randi_range(2, 2) #REMEMBER TO CHANGE THIS BACK!!!!!!
 			if attack == 1:
-				state = CAT_STATES.ATTACK_SUCK
-				#state = CAT_STATES.ATTACK_LASER
+				state = CAT_STATES.ATTACK_LASER
 				attack_timer = laser_attack_duration
 			elif attack == 2:
 				state = CAT_STATES.ATTACK_SUCK
-				attack_timer = 20.0
+				attack_timer = succ_attack_duration
+				
+				cat_head.close()
+				for i in range(windows.size()):
+					var window = windows[i]
+					window.close()
 	
 	if attack_timer > 0:
 		attack_timer = max(attack_timer - delta, 0)
@@ -125,15 +155,13 @@ func _process(delta: float) -> void:
 				var laser_window = laser_window_scene.instantiate()
 				add_child(laser_window)
 				laser_window.global_position = Vector2(mouse.rigid_body_2d.global_position.x, 265)
-				laser_windows.append(laser_window)
 			
 			if attack_timer == 0.0:
 				laser_window_spawned = false
 				state = CAT_STATES.IDLE
 	
 	if state == CAT_STATES.ATTACK_SUCK:
-		print(attack_timer)
-		if global_position != left_cat_perch.global_position and global_position != right_cat_perch.global_position:
+		if global_position != left_cat_perch.global_position and global_position != right_cat_perch.global_position and cat_head.is_closed:
 			elipse_size = 30.0
 			elipse_x_stretch = 0.5
 			window_space = 0.0
@@ -143,12 +171,47 @@ func _process(delta: float) -> void:
 				global_position = left_cat_perch.global_position
 			elif side == 2:
 				global_position = right_cat_perch.global_position
+			
+			cat_head.open()
+		
+		if floorf(attack_timer) == roundf(succ_attack_duration * 0.65) and not animation_player.current_animation == "succ":
+			animation_player.play("succ")
+		
+		if animation_player.current_animation == "succ":
+			var mouse_body : RigidBody2D = mouse.rigid_body_2d
+			
+			var direction := cat_head.global_position - mouse_body.global_position
+			var dist := direction.length()
+			direction.y *= 4.0
+			
+			var t := 3.0 * ((succ_attack_duration-attack_timer)/succ_attack_duration * 1.5)
+			mouse_body.apply_central_force(direction * t)
+			
+			if dist < 50.0:
+				mouse.visible = false
+				swallowed_mouse = true
+				cat_head.scale = Vector2.ONE
+				play_anim_based_on_lives()	
+			
+		if attack_timer < succ_attack_duration * 0.15 and animation_player.current_animation == "succ":
+			cat_head.scale = Vector2.ONE
+			play_anim_based_on_lives()	
+		
+		if swallowed_mouse and attack_timer < succ_attack_duration * 0.15:
+			mouse.visible = true
+			swallowed_mouse = false
+			mouse.rigid_body_2d.global_position = cat_head.global_position
+			mouse.rigid_body_2d.apply_central_force((Vector2(320, 180) - cat_head.global_position) * 150.0)
+			mouse.hurt()
 		
 		if attack_timer == 0.0:
+				cat_head.close()
+				
 				state = CAT_STATES.IDLE
 
-#temporary function for previewing the loop, remove l8r
 func _draw():
+	if not Engine.is_editor_hint():
+		return
 	for i in range(points.size() - 1):
 		draw_line(points[i], points[i + 1], Color(1.0, 1.0, 1.0, 0.431), 2.0)
 

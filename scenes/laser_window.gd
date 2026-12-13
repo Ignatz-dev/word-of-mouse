@@ -13,6 +13,7 @@ func _ready() -> void:
 	laser_timer = laser_duration
 	window.z_index = 200
 	area_2d.monitoring = false
+	window.free_on_close = true
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
