@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://bd1vodkdokngh" path="res://scenes/conveyor.gd" id="1_54w8r"]
 [ext_resource type="PackedScene" uid="uid://dggeu6pj31re4" path="res://scenes/window.tscn" id="1_kqxj7"]
 [ext_resource type="PackedScene" uid="uid://cylyi2kyg0y7s" path="res://scenes/crank.tscn" id="3_mfjcm"]
-[ext_resource type="Texture2D" uid="uid://bh0m0lqrt1g1a" path="res://assets/conveyor.png" id="3_osxxb"]
 [ext_resource type="Texture2D" uid="uid://bjg8k5brmjvea" path="res://assets/conveyor/machine.png" id="4_54w8r"]
 [ext_resource type="Texture2D" uid="uid://bm6glxe2keiy5" path="res://assets/conveyor/machine_back.png" id="5_ruvuk"]
 [ext_resource type="Texture2D" uid="uid://cwrb1d3g6iqgm" path="res://assets/conveyor/conveyor1.png" id="7_1rfp0"]
@@ -37,10 +36,6 @@ script = ExtResource("1_54w8r")
 window_width = 640.0
 window_height = 100.0
 
-[node name="ConveyorSprite" type="Sprite2D" parent="Window" unique_id=771241722]
-position = Vector2(-47, 4)
-texture = ExtResource("3_osxxb")
-
 [node name="ItemSpawner" type="Node2D" parent="Window" unique_id=1968657639]
 position = Vector2(237, -7)
 
@@ -61,7 +56,7 @@ position = Vector2(-47, 4)
 sprite_frames = SubResource("SpriteFrames_mk6lv")
 animation = &"cycle"
 autoplay = "cycle"
-frame_progress = 0.034811396
+frame_progress = 0.7113248
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1356658121]
 visible = false
