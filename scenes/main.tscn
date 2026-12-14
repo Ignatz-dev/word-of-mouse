@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://u148ny0v7ito" path="res://scenes/mouse.tscn" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://cpi7ai8ndw3w3" path="res://scenes/cat.tscn" id="4_jyhfs"]
 [ext_resource type="AudioStream" uid="uid://dupx6waq4oxvb" path="res://assets/sfx/music/menutheme.ogg" id="5_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://c6fev1qw6663m" path="res://assets/screen/crash.png" id="6_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://dh4jvvva0uvay" path="res://scenes/conveyor.tscn" id="6_tefeu"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jyhfs"]
@@ -16,19 +17,24 @@ normal = Vector2(1, 0)
 normal = Vector2(-1, 0)
 
 [node name="Node2D" type="Node2D" unique_id=676554429]
+process_mode = 3
 script = ExtResource("1_0wfyh")
 
 [node name="Mouse" parent="." unique_id=518568340 instance=ExtResource("1_o5qli")]
+process_mode = 1
 position = Vector2(308, 223)
 
 [node name="Conveyor" parent="." unique_id=55051759 instance=ExtResource("6_tefeu")]
+process_mode = 1
 position = Vector2(320, 310)
 
 [node name="Cat" parent="." unique_id=1248653097 instance=ExtResource("4_jyhfs")]
+process_mode = 1
 position = Vector2(319, 94)
 elipse_size = 110.0
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1509541693]
+process_mode = 1
 position = Vector2(320, 0)
 collision_layer = 3
 collision_mask = 3
@@ -37,6 +43,7 @@ collision_mask = 3
 shape = SubResource("WorldBoundaryShape2D_jyhfs")
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1375763217]
+process_mode = 1
 position = Vector2(0, 180)
 collision_layer = 3
 collision_mask = 3
@@ -45,6 +52,7 @@ collision_mask = 3
 shape = SubResource("WorldBoundaryShape2D_ouscy")
 
 [node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=938144513]
+process_mode = 1
 position = Vector2(640, 180)
 collision_layer = 3
 collision_mask = 3
@@ -53,13 +61,25 @@ collision_mask = 3
 shape = SubResource("WorldBoundaryShape2D_tbgi4")
 
 [node name="CenterCatPerch" type="Node2D" parent="." unique_id=172795638]
+process_mode = 1
 position = Vector2(320, 94)
 
 [node name="LeftCatPerch" type="Node2D" parent="." unique_id=120328771]
+process_mode = 1
 position = Vector2(72, 210)
 
 [node name="RightCatPerch" type="Node2D" parent="." unique_id=21141737]
+process_mode = 1
 position = Vector2(568, 210)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1834367311]
+process_mode = 1
 stream = ExtResource("5_tbgi4")
+parameters/looping = true
+
+[node name="GameOver" type="Sprite2D" parent="." unique_id=628674608]
+process_mode = 1
+visible = false
+z_index = 4096
+position = Vector2(320, 180)
+texture = ExtResource("6_o6xl0")

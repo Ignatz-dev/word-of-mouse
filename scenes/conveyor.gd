@@ -3,9 +3,11 @@ extends Node2D
 @onready var crank: Node2D = $Window/Crank
 @onready var item_spawner: Node2D = $Window/ItemSpawner
 @onready var machine_sprite: Sprite2D = $Window/ItemSpawner/MachineSprite
+@onready var machine_sprite_back: Sprite2D = $Window/ItemSpawner/MachineSprite2
 @onready var window: Node2D = $Window
 @onready var destroy_marker: Node2D = $DestroyMarker
 @onready var trash_marker: Node2D = $TrashMarker
+@onready var animated_sprite_2d: AnimatedSprite2D = $Window/AnimatedSprite2D
 
 var item_scene := load("res://scenes/conveyor_item.tscn")
 
@@ -28,21 +30,23 @@ func spawn_item():
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	animated_sprite_2d.speed_scale = 0.0
 	machine_sprite.z_index = 2000
 	crank.z_index = 2001
+	machine_sprite_back.z_index = 15
 	spawn_item()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	conveyor_speed = clamp(conveyor_speed * 0.98, -conveyor_max_speed, conveyor_max_speed)
+	animated_sprite_2d.speed_scale = conveyor_speed*1.5 / conveyor_max_speed
 	
 	for i in range(items.size() - 1, -1, -1):
 		var item = items[i]
 		item.position.x -= conveyor_speed * delta
 		var animation_player : AnimationPlayer = item.get_node("AnimationPlayer")
-		
-		if item.position.x > 0 and not item.dragging and not animation_player.current_animation == "item_drop":
+		if item.position.x > 10 and not item.dragging and not animation_player.current_animation == "item_drop":
 			item.visible = false
 		else:
 			item.visible = true

@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var mouse: Node2D = $Mouse
 @onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
+@onready var game_over: Sprite2D = $GameOver
 
 
 # Called when the node enters the scene tree for the first time.
@@ -11,7 +12,15 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	pass
+	if mouse.lives == 0 and not get_tree().paused:
+		get_tree().paused = true
+		game_over.visible = true
+
+func _unhandled_input(event: InputEvent) -> void:
+	if mouse.lives == 0 and get_tree().paused:
+		if event is InputEventMouseButton and event.is_pressed():
+			get_tree().paused = false
+			get_tree().reload_current_scene()
 
 #Fullscreen :>
 func _input(event: InputEvent) -> void:

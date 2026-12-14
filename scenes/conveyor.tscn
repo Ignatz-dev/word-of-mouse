@@ -2,9 +2,30 @@
 
 [ext_resource type="Script" uid="uid://bd1vodkdokngh" path="res://scenes/conveyor.gd" id="1_54w8r"]
 [ext_resource type="PackedScene" uid="uid://dggeu6pj31re4" path="res://scenes/window.tscn" id="1_kqxj7"]
-[ext_resource type="Texture2D" uid="uid://bcnk6xev6gwin" path="res://icon.svg" id="3_54w8r"]
 [ext_resource type="PackedScene" uid="uid://cylyi2kyg0y7s" path="res://scenes/crank.tscn" id="3_mfjcm"]
 [ext_resource type="Texture2D" uid="uid://bh0m0lqrt1g1a" path="res://assets/conveyor.png" id="3_osxxb"]
+[ext_resource type="Texture2D" uid="uid://bjg8k5brmjvea" path="res://assets/conveyor/machine.png" id="4_54w8r"]
+[ext_resource type="Texture2D" uid="uid://bm6glxe2keiy5" path="res://assets/conveyor/machine_back.png" id="5_ruvuk"]
+[ext_resource type="Texture2D" uid="uid://cwrb1d3g6iqgm" path="res://assets/conveyor/conveyor1.png" id="7_1rfp0"]
+[ext_resource type="Texture2D" uid="uid://c71tw3usicqd4" path="res://assets/conveyor/conveyor2.png" id="8_munfu"]
+[ext_resource type="Texture2D" uid="uid://cugwfx7dyaaxp" path="res://assets/conveyor/conveyor3.png" id="9_dsf5a"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mk6lv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_1rfp0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_munfu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_dsf5a")
+}],
+"loop": 1,
+"name": &"cycle",
+"speed": 12.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(640, 100)
@@ -21,16 +42,26 @@ position = Vector2(-47, 4)
 texture = ExtResource("3_osxxb")
 
 [node name="ItemSpawner" type="Node2D" parent="Window" unique_id=1968657639]
-position = Vector2(233, -7)
+position = Vector2(237, -7)
 
 [node name="MachineSprite" type="Sprite2D" parent="Window/ItemSpawner" unique_id=1642893221]
-position = Vector2(17.000002, 11)
-scale = Vector2(0.54785156, 0.5035244)
-texture = ExtResource("3_54w8r")
+position = Vector2(-1, 12)
+texture = ExtResource("4_54w8r")
+
+[node name="MachineSprite2" type="Sprite2D" parent="Window/ItemSpawner" unique_id=1917675137]
+position = Vector2(-1, 12)
+texture = ExtResource("5_ruvuk")
 
 [node name="Crank" parent="Window" unique_id=583924614 instance=ExtResource("3_mfjcm")]
-position = Vector2(252, 4)
+position = Vector2(247, 12)
 scale = Vector2(2, 2)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Window" unique_id=526686735]
+position = Vector2(-47, 4)
+sprite_frames = SubResource("SpriteFrames_mk6lv")
+animation = &"cycle"
+autoplay = "cycle"
+frame_progress = 0.034811396
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1356658121]
 visible = false
