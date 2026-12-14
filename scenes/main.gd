@@ -1,13 +1,12 @@
 extends Node2D
 
 @onready var mouse: Node2D = $Mouse
-@onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
 @onready var game_over: Sprite2D = $GameOver
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	audio_stream_player.play()
+	pass
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -16,10 +16,10 @@ func hurt() -> void:
 	
 	lives -= 1
 	
-	audio_stream_player.play()
-	
 	if lives <= 0:
 		return
+	
+	audio_stream_player.play()
 	
 	invincible = true
 	animation_player.play("invincible")

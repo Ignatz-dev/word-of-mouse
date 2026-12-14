@@ -243,3 +243,8 @@ func lemniscate_of_bernoulli(t: float, a: float) -> Vector2:
 	var x := (a * cos_t) / div * elipse_x_stretch
 	var y := (a * sin_t * cos_t) / div
 	return Vector2(x, y)
+
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	if anim_name == "defeat":
+		queue_free()

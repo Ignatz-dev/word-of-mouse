@@ -288,3 +288,5 @@ stream = ExtResource("5_cxap7")
 
 [node name="Boom" type="AudioStreamPlayer" parent="." unique_id=11553041]
 stream = SubResource("AudioStreamRandomizer_tol8a")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
